@@ -1,5 +1,5 @@
 {
-  "name": "@tarojs/plugin-isolation-style",
+  "name": "taro-plugin-isolation-style",
   "version": "1.0.0",
   "description": "Taro plugin to isolate and apply global styles to generated <comp /> components",
   "main": "./dist/index.cjs",
