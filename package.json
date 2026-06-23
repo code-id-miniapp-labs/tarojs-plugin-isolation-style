@@ -1,6 +1,6 @@
 {
   "name": "taro-plugin-isolation-style",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Taro plugin to isolate and apply global styles to generated <comp /> components",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
