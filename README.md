@@ -80,6 +80,15 @@ During the bundle/asset generation phase of the Taro compiler:
 2. It parses and modifies the `styleIsolation` property to `"apply-shared"`.
 3. It finds the matching style asset (e.g. `comp.wxss`) and prepends `@import "/app.wxss";` (or the equivalent matching global stylesheet name and extension for the active platform target).
 
+## Tradeoffs & Considerations
+
+Before using this plugin, keep the following behaviors in mind:
+
+1. **Style Bleeding**: By shifting `styleIsolation` from `"isolated"` (default) to `"apply-shared"`, global styles (defined in `app.wxss` / `app.css`) will now affect elements inside the compiler-generated `<comp />` components. While this is almost always the desired behavior (so that styling doesn't break at deep levels), ensure your global selectors are clean to avoid unexpected styling side effects inside nested structures.
+2. **Page Styles Inheritance**: Under `"apply-shared"`, the page's styling will bleed into the component, but the component's own style sheets still do not affect the outer page.
+3. **Performance Overhead**: Prepending `@import "/app.wxss";` inside every generated `comp.wxss` file triggers a styles import lookup by the mini-program engine for each isolation component. While this does not duplicate the file size of the CSS on disk, an excessively large global stylesheet could have minor rendering performance implications on very low-end devices when components are nested extremely deeply.
+
 ## License
 
 [ISC](LICENSE)
+
